@@ -6,11 +6,14 @@ import { ConnectMongoDb } from "./Utils/mongodb.js";
 import URLRoute from "./Routes/urls.js";
 import { verifyJWT, signJWT } from "./Utils/jwt.js";
 import UserRoute from "./Routes/user.js";
+import { connectRedis } from "./Utils/redis.js";
 
 import dns from "node:dns/promises";
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 dotenv.config();
+
+connectRedis();
 
 const app = express();
 
